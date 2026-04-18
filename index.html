@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa de la Buena Comida • Posters & Comida</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #d97706;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tail-container * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .menu-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 25px 25px 0 -10px #d97706;
+        }
+        
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+        
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .whatsapp-float {
+            animation: whatsappPulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="tail-container">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-amber-600 rounded-2xl flex items-center justify-center text-3xl shadow-inner">🍔</div>
+                <div>
+                    <h1 class="logo-font text-3xl font-bold text-amber-900 tracking-tighter">Casa de la Buena Comida</h1>
+                    <p class="text-[10px] text-amber-600 font-medium -mt-1">posters • comida • buen vibe</p>
+                </div>
+            </div>
+
+            <!-- Menú de navegación -->
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium text-amber-900">
+                <a onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })" 
+                   class="hover:text-amber-600 cursor-pointer flex items-center gap-x-1">
+                    <span>📋</span>
+                    <span>Catálogo</span>
+                </a>
+                <a onclick="openCart()" 
+                   class="hover:text-amber-600 cursor-pointer flex items-center gap-x-1 relative">
+                    <span>🛒</span>
+                    <span>Carrito</span>
+                    <span id="cart-count-badge" 
+                          class="absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="flex items-center gap-x-4">
+                <!-- Botón Admin -->
+                <button onclick="showAdminModal()" 
+                        class="flex items-center gap-x-2 px-5 py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-3xl text-sm font-semibold">
+                    <span class="text-lg">🔑</span>
+                    <span class="hidden sm:inline">Editar Menú</span>
+                </button>
+
+                <!-- WhatsApp directo -->
+                <button onclick="contactarWhatsAppDirecto()" 
+                        class="flex items-center gap-x-2 px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-3xl text-sm font-semibold whatsapp-float">
+                    <span class="text-xl">💬</span>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </button>
+
+                <!-- Carrito móvil -->
+                <button onclick="openCart()" 
+                        class="md:hidden flex items-center justify-center w-10 h-10 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-2xl relative">
+                    🛒
+                    <span id="cart-count-badge-mobile" 
+                          class="absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="bg-gradient-to-br from-amber-50 to-white pt-12 pb-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="inline-flex items-center gap-x-2 bg-white shadow px-6 py-2 rounded-3xl text-sm font-medium text-amber-700">
+                    🍔 + 🖼️ = Buenísimo
+                </div>
+                
+                <h2 class="text-6xl md:text-7xl font-bold leading-none logo-font text-amber-950 tracking-tighter">
+                    Bienvenidos a<br>la Casa de la<br>Buena Comida
+                </h2>
+                
+                <p class="text-xl text-amber-700 max-w-md">
+                    Comida casera deliciosa y posters únicos para decorar tu vida. 
+                    Pide online y recibe por WhatsApp.
+                </p>
+                
+                <div class="flex items-center gap-x-4">
+                    <button onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-lg rounded-3xl flex items-center gap-x-3">
+                        Ver catálogo
+                        <span class="text-2xl">👇</span>
+                    </button>
+                    
+                    <div class="text-sm leading-tight">
+                        <div class="font-medium">📍 Entregas en La Paz</div>
+                        <div class="text-amber-600">o pickup en tienda</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-x-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-amber-200 rounded-2xl flex items-center justify-center text-lg ring-2 ring-white">🍕</div>
+                        <div class="w-8 h-8 bg-emerald-200 rounded-2xl flex items-center justify-center text-lg ring-2 ring-white">🌮</div>
+                        <div class="w-8 h-8 bg-purple-200 rounded-2xl flex items-center justify-center text-lg ring-2 ring-white">🖼️</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-amber-900">+300 pedidos este mes</div>
+                        <div class="text-amber-600">¡Gracias por confiar en nosotros!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visual hero -->
+            <div class="relative">
+                <div class="bg-white rounded-3xl shadow-2xl p-2 rotate-3">
+                    <div class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-3xl px-8 py-10 text-center">
+                        <div class="text-7xl mb-4">🍔🖼️</div>
+                        <h3 class="text-3xl font-bold text-amber-900">Hoy en la casa:</h3>
+                        <p class="text-amber-600 mt-2">Hamburguesa + Poster de tu película favorita</p>
+                        <div class="mt-8 inline-flex bg-white rounded-2xl shadow px-6 py-3 text-amber-800 font-medium items-center gap-x-2">
+                            <span>¡Todo en un solo pedido!</span>
+                            <span class="text-xl">🚀</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating badges -->
+                <div class="absolute -top-6 -left-6 bg-white shadow-xl rounded-3xl px-6 py-3 flex items-center gap-x-3 text-sm font-semibold rotate-[-8deg]">
+                    <span class="text-2xl">⭐</span>
+                    <div>
+                        <div>4.98</div>
+                        <div class="text-emerald-600 text-xs">Excelente</div>
+                    </div>
+                </div>
+                
+                <div class="absolute -bottom-6 right-8 bg-white shadow-xl rounded-3xl px-5 py-3 text-xs flex items-center gap-x-2 rotate-[8deg]">
+                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                    Abierto ahora
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATÁLOGO / MENÚ -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <span class="px-4 py-1 bg-amber-100 text-amber-700 text-sm font-semibold rounded-3xl">NUESTRO CATÁLOGO</span>
+                <h2 class="text-5xl font-bold text-amber-950 logo-font tracking-tighter mt-3">Menú minimalista</h2>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex bg-white border rounded-3xl p-1 shadow-inner">
+                <button onclick="setFilter('all')" 
+                        id="tab-all"
+                        class="tab-button active px-8 py-3 rounded-3xl text-sm font-semibold flex items-center gap-x-2">
+                    🌍 Todo
+                </button>
+                <button onclick="setFilter('comida')" 
+                        id="tab-comida"
+                        class="tab-button px-8 py-3 rounded-3xl text-sm font-semibold flex items-center gap-x-2">
+                    🍔 Comida
+                </button>
+                <button onclick="setFilter('poster')" 
+                        id="tab-poster"
+                        class="tab-button px-8 py-3 rounded-3xl text-sm font-semibold flex items-center gap-x-2">
+                    🖼️ Posters
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de productos -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Se llena con JavaScript -->
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS RÁPIDOS -->
+    <div class="bg-amber-50 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-amber-600 font-medium mb-4">LO QUE DICEN NUESTROS CLIENTES</p>
+            <div class="flex flex-wrap justify-center gap-8 text-sm max-w-2xl mx-auto">
+                <div class="bg-white rounded-3xl px-6 py-4 shadow">“La pizza + el poster de Dune = combo perfecto ❤️” — María P.</div>
+                <div class="bg-white rounded-3xl px-6 py-4 shadow">“Pedido llegó en 20 minutos y el poster es de calidad premium” — Juan C.</div>
+                <div class="bg-white rounded-3xl px-6 py-4 shadow">“Me encanta poder editar el menú yo mismo desde la web” — Dueño de la casa</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRITO MODAL -->
+    <div onclick="if(event.target.id === 'cart-modal') closeCart()" 
+         id="cart-modal"
+         class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-end md:items-center justify-end">
+        
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-white w-full md:w-96 h-[85vh] md:h-auto md:max-h-[90vh] rounded-t-3xl md:rounded-l-3xl shadow-2xl flex flex-col">
+            
+            <div class="px-6 py-5 border-b flex justify-between items-center">
+                <h3 class="font-semibold text-2xl">Tu carrito 🛒</h3>
+                <button onclick="closeCart()" class="text-3xl leading-none text-amber-400">×</button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 px-6 py-4 overflow-auto space-y-6">
+                <!-- Llenado por JS -->
+            </div>
+            
+            <div class="border-t p-6">
+                <div class="flex justify-between text-xl font-semibold mb-2">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-amber-600">0 Bs</span>
+                </div>
+                <p class="text-xs text-amber-600 mb-6">* Precios incluyen delivery en La Paz</p>
+                
+                <button onclick="enviarPedidoWhatsApp()" 
+                        class="w-full py-6 bg-green-600 hover:bg-green-700 text-white text-xl font-semibold rounded-3xl flex items-center justify-center gap-x-3">
+                    <span>Enviar pedido por WhatsApp</span>
+                    <span class="text-3xl">📱</span>
+                </button>
+                
+                <button onclick="closeCart()" 
+                        class="w-full mt-3 py-3 text-amber-700 font-medium">
+                    Seguir comprando
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div onclick="if(event.target.id === 'admin-modal') hideAdminModal()" 
+         id="admin-modal"
+         class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[110] flex items-center justify-center">
+        
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white w-full max-w-2xl mx-4 rounded-3xl shadow-2xl overflow-hidden">
+            
+            <div class="px-8 py-6 border-b flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <span class="text-3xl">🔑</span>
+                    <h3 class="text-2xl font-semibold">Panel de edición del menú</h3>
+                </div>
+                <div>
+                    <span onclick="hideAdminModal()" class="cursor-pointer text-4xl text-amber-300 hover:text-amber-500">×</span>
+                </div>
+            </div>
+            
+            <!-- Formulario para añadir / editar -->
+            <div class="px-8 pt-6 pb-4 border-b">
+                <h4 id="form-title" class="font-medium mb-4">Agregar nuevo producto</h4>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-amber-500 mb-1">Nombre</label>
+                        <input id="input-name" 
+                               type="text" 
+                               class="w-full border rounded-2xl px-4 py-3 focus:outline-none focus:border-amber-300"
+                               placeholder="Ej: Hamburguesa Clásica">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-amber-500 mb-1">Precio (Bs)</label>
+                        <input id="input-price" 
+                               type="number" 
+                               class="w-full border rounded-2xl px-4 py-3 focus:outline-none focus:border-amber-300"
+                               placeholder="25">
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-xs uppercase tracking-widest text-amber-500 mb-1">Descripción</label>
+                    <textarea id="input-desc" rows="2"
+                              class="w-full border rounded-3xl px-4 py-3 focus:outline-none focus:border-amber-300"
+                              placeholder="Descripción corta y atractiva..."></textarea>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="block text-xs uppercase tracking-widest text-amber-500 mb-1">Categoría</label>
+                    <select id="input-category" 
+                            class="w-full border rounded-3xl px-4 py-3 focus:outline-none focus:border-amber-300">
+                        <option value="comida">🍔 Comida</option>
+                        <option value="poster">🖼️ Poster</option>
+                    </select>
+                </div>
+                
+                <div class="flex gap-x-4 mt-6">
+                    <button onclick="saveItem()" 
+                            id="btn-save"
+                            class="flex-1 py-4 bg-amber-600 text-white font-semibold rounded-3xl">
+                        ➕ Agregar al menú
+                    </button>
+                    <button onclick="resetForm()" 
+                            class="px-8 py-4 border border-amber-300 rounded-3xl text-amber-700 font-medium">
+                        Limpiar
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Lista de productos actuales -->
+            <div class="px-8 py-6 max-h-[420px] overflow-auto">
+                <h4 class="text-xs uppercase font-semibold text-amber-400 mb-4">Productos actuales • <span id="items-count">0</span></h4>
+                
+                <div id="admin-list" class="space-y-4">
+                    <!-- Llenado por JS -->
+                </div>
+            </div>
+            
+            <div class="px-8 py-5 border-t flex justify-between text-xs">
+                <button onclick="resetToDefaults()" 
+                        class="text-red-500 hover:text-red-600 flex items-center gap-x-1">
+                    <span>⟳</span> Restaurar menú original
+                </button>
+                <div class="text-amber-500 font-medium">Contraseña correcta ✅</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-amber-950 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-x-3 text-white mb-4">
+                    <div class="w-8 h-8 bg-amber-600 rounded-2xl flex items-center justify-center text-3xl">🍔</div>
+                    <span class="logo-font text-3xl">Casa de la Buena Comida</span>
+                </div>
+                <p class="text-amber-400 text-sm">Venta de comida casera y posters de diseño.<br>La Paz, Bolivia</p>
+                <p class="text-xs text-amber-500 mt-8">© 2026 • Hecho con ❤️ para que cualquiera pueda editar el menú</p>
+            </div>
+            
+            <div class="text-sm">
+                <div class="font-semibold mb-3">Enlaces rápidos</div>
+                <div onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })" class="cursor-pointer hover:text-amber-300 mb-1">→ Catálogo</div>
+                <div onclick="openCart()" class="cursor-pointer hover:text-amber-300 mb-1">→ Ver carrito</div>
+                <div onclick="showAdminModal()" class="cursor-pointer hover:text-amber-300">→ Modo edición (contraseña: casabuena2024)</div>
+            </div>
+            
+            <div>
+                <div class="font-semibold text-amber-300 mb-2">Pedir directamente</div>
+                <div class="flex items-center gap-x-2 text-amber-100 text-4xl">
+                    <button onclick="contactarWhatsAppDirecto()" 
+                            class="bg-green-500 hover:bg-green-600 px-6 py-3 rounded-3xl flex items-center gap-x-2">
+                        💬 73787960
+                    </button>
+                </div>
+                <p class="text-xs text-amber-400 mt-4">Haz clic y envía tu pedido por WhatsApp sin salir de la página</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== CONFIGURACIÓN TAILWIND ====================
+        function initTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {},
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme: {
+                    extend: {},
+                },
+            }
+        }
+        
+        // ==================== DATOS DEL MENÚ ====================
+        let menuItems = []
+        let cart = []
+        let currentFilter = 'all'
+        let editingId = null
+        const PASSWORD = "casabuena2024"
+        const PHONE_NUMBER = "59173787960"
+        
+        // Productos por defecto
+        const defaultItems = [
+            {
+                id: 1,
+                name: "Hamburguesa Clásica",
+                desc: "Carne 100% res, queso cheddar, tomate y lechuga fresca",
+                price: 28,
+                category: "comida"
+            },
+            {
+                id: 2,
+                name: "Pizza Margherita",
+                desc: "Salsa de tomate, mozzarella fresca y hojas de albahaca",
+                price: 42,
+                category: "comida"
+            },
+            {
+                id: 3,
+                name: "Tacos de Pollo (3 uds)",
+                desc: "Tortillas de maíz, pollo desmenuzado, guacamole y pico de gallo",
+                price: 22,
+                category: "comida"
+            },
+            {
+                id: 4,
+                name: "Empanadas de Carne (6 uds)",
+                desc: "Relleno jugoso de carne y especias bolivianas",
+                price: 18,
+                category: "comida"
+            },
+            {
+                id: 5,
+                name: "Poster Motivacional",
+                desc: "‘Sueña grande’ – 50×70 cm, papel premium mate",
+                price: 25,
+                category: "poster"
+            },
+            {
+                id: 6,
+                name: "Poster Star Wars",
+                desc: "Darth Vader edición limitada – 50×70 cm",
+                price: 35,
+                category: "poster"
+            },
+            {
+                id: 7,
+                name: "Poster Montañas Andinas",
+                desc: "Paisaje boliviano en alta calidad – 50×70 cm",
+                price: 22,
+                category: "poster"
+            },
+            {
+                id: 8,
+                name: "Poster Minimalista",
+                desc: "‘Good vibes only’ – diseño negro y dorado",
+                price: 20,
+                category: "poster"
+            }
+        ]
+        
+        // ==================== FUNCIONES DE PERSISTENCIA ====================
+        function loadMenu() {
+            const saved = localStorage.getItem('casaBuenaMenu')
+            if (saved) {
+                menuItems = JSON.parse(saved)
+            } else {
+                menuItems = [...defaultItems]
+                saveMenu()
+            }
+        }
+        
+        function saveMenu() {
+            localStorage.setItem('casaBuenaMenu', JSON.stringify(menuItems))
+        }
+        
+        // ==================== RENDER MENÚ ====================
+        function renderMenu() {
+            const container = document.getElementById('menu-grid')
+            container.innerHTML = ''
+            
+            let filtered = menuItems
+            
+            if (currentFilter !== 'all') {
+                filtered = menuItems.filter(item => item.category === currentFilter)
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                <div class="col-span-full text-center py-12">
+                    <p class="text-4xl mb-4">😢</p>
+                    <p class="text-amber-700">No hay productos en esta categoría aún.</p>
+                </div>`
+                return
+            }
+            
+            filtered.forEach(item => {
+                const badge = item.category === 'comida' 
+                    ? `<span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-emerald-100 text-emerald-700 rounded-3xl">🍔 COMIDA</span>` 
+                    : `<span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-purple-100 text-purple-700 rounded-3xl">🖼️ POSTER</span>`
+                
+                const cardHTML = `
+                <div class="menu-card bg-white rounded-3xl shadow overflow-hidden border border-transparent hover:border-amber-200">
+                    <div class="px-6 pt-6 pb-4">
+                        ${badge}
+                        <h4 class="font-semibold text-xl mt-4 text-amber-950">${item.name}</h4>
+                        <p class="text-amber-600 text-sm mt-2 line-clamp-3">${item.desc}</p>
+                        
+                        <div class="flex justify-between items-end mt-6">
+                            <div class="text-3xl font-semibold text-amber-700">${item.price}<span class="text-base font-normal text-amber-400"> Bs</span></div>
+                            <button onclick="addToCart(${item.id}); event.stopImmediatePropagation()" 
+                                    class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-3xl text-sm font-medium flex items-center gap-x-2">
+                                <span>Agregar</span>
+                                <span class="text-xl">🛒</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>`
+                container.innerHTML += cardHTML
+            })
+        }
+        
+        // ==================== FILTROS ====================
+        function setFilter(filter) {
+            currentFilter = filter
+            
+            // Resetear estilos de tabs
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active', 'bg-amber-600', 'text-white')
+                if (btn.id === `tab-${filter}` || (filter === 'all' && btn.id === 'tab-all')) {
+                    btn.classList.add('active', 'bg-amber-600', 'text-white')
+                }
+            })
+            
+            if (filter === 'all') {
+                document.getElementById('tab-all').classList.add('active', 'bg-amber-600', 'text-white')
+            }
+            
+            renderMenu()
+        }
+        
+        // ==================== CARRITO ====================
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id)
+            if (!item) return
+            
+            const existing = cart.find(cartItem => cartItem.id === id)
+            
+            if (existing) {
+                existing.qty++
+            } else {
+                cart.push({ ...item, qty: 1 })
+            }
+            
+            updateCartCount()
+            renderMenu() // refresca por si acaso
+            
+            // Pequeña animación
+            const toast = document.createElement('div')
+            toast.style.cssText = 'position:fixed; bottom:20px; left:20px; background:#d97706; color:white; padding:16px 24px; border-radius:9999px; box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.2); z-index:9999;'
+            toast.innerHTML = `✅ ${item.name} añadido al carrito`
+            document.body.appendChild(toast)
+            setTimeout(() => toast.remove(), 2200)
+        }
+        
+        function updateCartCount() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0)
+            document.getElementById('cart-count-badge').textContent = totalItems
+            document.getElementById('cart-count-badge-mobile').textContent = totalItems
+        }
+        
+        function renderCart() {
+            const container = document.getElementById('cart-items')
+            container.innerHTML = ''
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full py-12 text-amber-400">
+                    <div class="text-6xl mb-6">🛒</div>
+                    <p class="font-medium">Tu carrito está vacío</p>
+                    <p class="text-sm mt-2">¡Agrega algo delicioso o un poster bonito!</p>
+                </div>`
+                document.getElementById('cart-total').textContent = `0 Bs`
+                return
+            }
+            
+            let total = 0
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.qty
+                total += itemTotal
+                
+                const html = `
+                <div class="flex gap-4 bg-amber-50 rounded-2xl p-4">
+                    <div class="flex-1">
+                        <div class="flex justify-between">
+                            <p class="font-medium">${item.name}</p>
+                            <p class="font-semibold">${item.price} Bs</p>
+                        </div>
+                        <p class="text-xs text-amber-600 line-clamp-2">${item.desc}</p>
+                        
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center border border-amber-200 rounded-3xl">
+                                <button onclick="changeQty(${index}, -1)" class="w-8 h-8 flex items-center justify-center text-xl font-medium">-</button>
+                                <span class="px-4 font-semibold">${item.qty}</span>
+                                <button onclick="changeQty(${index}, 1)" class="w-8 h-8 flex items-center justify-center text-xl font-medium">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 text-xs flex items-center gap-x-1">
+                                🗑️ Eliminar
+                            </button>
+                            <p class="font-semibold">${itemTotal} Bs</p>
+                        </div>
+                    </div>
+                </div>`
+                container.innerHTML += html
+            })
+            
+            document.getElementById('cart-total').innerHTML = `<span class="text-3xl">${total}</span><span class="text-base font-normal text-amber-400 ml-1">Bs</span>`
+        }
+        
+        function changeQty(index, change) {
+            const item = cart[index]
+            item.qty += change
+            
+            if (item.qty < 1) item.qty = 1
+            renderCart()
+            updateCartCount()
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            renderCart()
+            updateCartCount()
+        }
+        
+        function openCart() {
+            renderCart()
+            document.getElementById('cart-modal').classList.remove('hidden')
+            document.getElementById('cart-modal').classList.add('flex')
+        }
+        
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden')
+            document.getElementById('cart-modal').classList.remove('flex')
+        }
+        
+        // ==================== ENVIAR PEDIDO POR WHATSAPP ====================
+        function enviarPedidoWhatsApp() {
+            if (cart.length === 0) return
+            
+            let message = `¡Hola! 🌟 Quiero hacer un pedido desde *Casa de la Buena Comida*\n\n`
+            
+            cart.forEach(item => {
+                message += `• ${item.qty}× ${item.name} → ${item.price * item.qty} Bs\n`
+            })
+            
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0)
+            message += `\n*TOTAL: ${total} Bs*\n\n`
+            message += `¡Muchas gracias! Estoy esperando tu confirmación 📲`
+            
+            const encodedMessage = encodeURIComponent(message)
+            const whatsappURL = `https://wa.me/${PHONE_NUMBER}?text=${encodedMessage}`
+            
+            // Cerrar carrito y abrir WhatsApp
+            closeCart()
+            window.open(whatsappURL, '_blank')
+            
+            // Limpiar carrito después de enviar
+            setTimeout(() => {
+                cart = []
+                updateCartCount()
+            }, 1200)
+        }
+        
+        // Contacto directo (sin carrito)
+        function contactarWhatsAppDirecto() {
+            const message = `¡Hola! Soy cliente de *Casa de la Buena Comida*. Quiero hacer un pedido 🛒`
+            const encoded = encodeURIComponent(message)
+            window.open(`https://wa.me/${PHONE_NUMBER}?text=${encoded}`, '_blank')
+        }
+        
+        // ==================== PANEL ADMIN ====================
+        function showAdminModal() {
+            const pass = prompt("🔑 Ingresa la contraseña para editar el menú:", "")
+            
+            if (pass !== PASSWORD) {
+                alert("❌ Contraseña incorrecta. Solo el dueño puede modificar el menú.")
+                return
+            }
+            
+            // Mostrar modal
+            document.getElementById('admin-modal').classList.remove('hidden')
+            document.getElementById('admin-modal').classList.add('flex')
+            
+            renderAdminList()
+            resetForm()
+        }
+        
+        function hideAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden')
+            document.getElementById('admin-modal').classList.remove('flex')
+            editingId = null
+        }
+        
+        function renderAdminList() {
+            const container = document.getElementById('admin-list')
+            container.innerHTML = ''
+            
+            menuItems.forEach(item => {
+                const html = `
+                <div class="flex items-center justify-between bg-amber-50 rounded-3xl px-5 py-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-x-3">
+                            ${item.category === 'comida' ? '🍔' : '🖼️'}
+                            <div>
+                                <p class="font-medium">${item.name}</p>
+                                <p class="text-xs text-amber-600">${item.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-x-6">
+                        <span class="font-semibold text-lg">${item.price} Bs</span>
+                        <button onclick="editItem(${item.id});" class="text-amber-700 text-2xl">✏️</button>
+                        <button onclick="deleteItem(${item.id});" class="text-red-400 text-2xl">🗑️</button>
+                    </div>
+                </div>`
+                container.innerHTML += html
+            })
+            
+            document.getElementById('items-count').textContent = menuItems.length
+        }
+        
+        function editItem(id) {
+            const item = menuItems.find(i => i.id === id)
+            if (!item) return
+            
+            editingId = id
+            
+            document.getElementById('input-name').value = item.name
+            document.getElementById('input-desc').value = item.desc
+            document.getElementById('input-price').value = item.price
+            document.getElementById('input-category').value = item.category
+            
+            document.getElementById('form-title').textContent = 'Editar producto'
+            document.getElementById('btn-save').innerHTML = `💾 Guardar cambios`
+        }
+        
+        function saveItem() {
+            const name = document.getElementById('input-name').value.trim()
+            const desc = document.getElementById('input-desc').value.trim()
+            const price = parseInt(document.getElementById('input-price').value)
+            const category = document.getElementById('input-category').value
+            
+            if (!name || !price || price < 1) {
+                alert("❗ Completa nombre y precio correctamente")
+                return
+            }
+            
+            if (editingId !== null) {
+                // Editar existente
+                const item = menuItems.find(i => i.id === editingId)
+                if (item) {
+                    item.name = name
+                    item.desc = desc
+                    item.price = price
+                    item.category = category
+                }
+            } else {
+                // Nuevo item
+                const maxId = menuItems.length ? Math.max(...menuItems.map(i => i.id)) : 0
+                menuItems.push({
+                    id: maxId + 1,
+                    name: name,
+                    desc: desc || "Producto recién agregado",
+                    price: price,
+                    category: category
+                })
+            }
+            
+            saveMenu()
+            renderMenu()
+            renderAdminList()
+            resetForm()
+            
+            // Mensaje bonito
+            const msg = editingId ? '¡Producto actualizado!' : '¡Nuevo producto añadido al menú!'
+            alert(msg)
+        }
+        
+        function resetForm() {
+            editingId = null
+            document.getElementById('input-name').value = ''
+            document.getElementById('input-desc').value = ''
+            document.getElementById('input-price').value = ''
+            document.getElementById('form-title').textContent = 'Agregar nuevo producto'
+            document.getElementById('btn-save').innerHTML = `➕ Agregar al menú`
+        }
+        
+        function deleteItem(id) {
+            if (!confirm("¿Eliminar este producto del menú permanentemente?")) return
+            
+            menuItems = menuItems.filter(item => item.id !== id)
+            saveMenu()
+            renderMenu()
+            renderAdminList()
+        }
+        
+        function resetToDefaults() {
+            if (!confirm("¿Restaurar el menú original? Se perderán todos los cambios.")) return
+            localStorage.removeItem('casaBuenaMenu')
+            menuItems = [...defaultItems]
+            saveMenu()
+            renderMenu()
+            renderAdminList()
+            alert("✅ Menú restaurado a la versión original")
+        }
+        
+        // ==================== INICIO DE LA APLICACIÓN ====================
+        function startApp() {
+            initTailwind()
+            loadMenu()
+            renderMenu()
+            updateCartCount()
+            
+            console.log('%c✅ Casa de la Buena Comida lista. Contraseña de edición: casabuena2024', 'background:#d97706;color:white;padding:2px 6px;border-radius:3px;font-size:10px')
+        }
+        
+        // Arrancar todo
+        window.onload = startApp
+    </script>
+</body>
+</html>
